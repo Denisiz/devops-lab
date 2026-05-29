@@ -21,6 +21,7 @@ can be packaged, started, monitored, checked, and documented.
 - Grafana datasource and dashboard provisioning
 - Basic operational scripts
 - Clear infrastructure documentation
+- Optional Linux host monitoring with node-exporter
 
 ## Architecture
 
@@ -30,9 +31,11 @@ User -> Nginx -> App
               -> /metrics
 
 Prometheus -> App metrics
-Prometheus -> Node exporter metrics
 Grafana    -> Prometheus datasource
 ```
+
+Linux host metrics are available through an optional compose override:
+[docs/linux-host-monitoring.md](docs/linux-host-monitoring.md)
 
 More details: [docs/architecture.md](docs/architecture.md)
 
@@ -76,23 +79,25 @@ admin / admin
 
 ```text
 devops-lab/
-├── app/
-│   ├── Dockerfile
-│   └── server.py
-├── docs/
-│   ├── architecture.md
-│   ├── commands.md
-│   └── setup.md
-├── monitoring/
-│   ├── grafana/
-│   └── prometheus/
-├── nginx/
-│   └── default.conf
-├── scripts/
-│   ├── deploy.sh
-│   └── healthcheck.sh
-├── .env.example
-└── docker-compose.yml
+|-- app/
+|   |-- Dockerfile
+|   `-- server.py
+|-- docs/
+|   |-- architecture.md
+|   |-- commands.md
+|   |-- linux-host-monitoring.md
+|   `-- setup.md
+|-- monitoring/
+|   |-- grafana/
+|   `-- prometheus/
+|-- nginx/
+|   `-- default.conf
+|-- scripts/
+|   |-- deploy.sh
+|   `-- healthcheck.sh
+|-- .env.example
+|-- docker-compose.linux.yml
+`-- docker-compose.yml
 ```
 
 ## Documentation
@@ -100,6 +105,7 @@ devops-lab/
 - [Setup](docs/setup.md)
 - [Architecture](docs/architecture.md)
 - [Useful commands](docs/commands.md)
+- [Linux host monitoring](docs/linux-host-monitoring.md)
 
 ## Roadmap
 

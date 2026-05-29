@@ -28,6 +28,9 @@ Start the lab:
 docker compose up -d --build
 ```
 
+This is the default cross-platform mode. It works on Windows with Docker
+Desktop.
+
 Open services:
 
 - App: <http://localhost>
@@ -53,3 +56,13 @@ Remove volumes:
 ```bash
 docker compose down -v
 ```
+
+## Optional Linux Host Metrics
+
+On a Linux Docker host you can also start `node-exporter`:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.linux.yml up -d --build
+```
+
+Do not use this override on Windows Docker Desktop.

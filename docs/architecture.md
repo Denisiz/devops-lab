@@ -18,7 +18,6 @@ Python demo app
 Prometheus
   |
   +-- scrapes app metrics
-  +-- scrapes node-exporter metrics
 
 Grafana
   |
@@ -32,7 +31,8 @@ Grafana
 - `nginx` - reverse proxy for the application
 - `prometheus` - metrics collection
 - `grafana` - dashboards and visualization
-- `node-exporter` - basic host metrics
+- `node-exporter` - optional Linux host metrics with
+  `docker-compose.linux.yml`
 
 ## Why This Project Exists
 
