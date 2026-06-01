@@ -21,9 +21,16 @@ jobs:
       - name: Validate Prometheus config
         run: |
           docker run --rm \
+            --entrypoint promtool \
             -v "$PWD/monitoring/prometheus:/etc/prometheus:ro" \
             prom/prometheus:v2.55.1 \
-            promtool check config /etc/prometheus/prometheus.yml
+            check config /etc/prometheus/prometheus.yml
+
+          docker run --rm \
+            --entrypoint promtool \
+            -v "$PWD/monitoring/prometheus:/etc/prometheus:ro" \
+            prom/prometheus:v2.55.1 \
+            check config /etc/prometheus/prometheus-linux.yml
 
       - name: Check shell scripts
         run: |
